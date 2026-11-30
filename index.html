@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="description" content="برج القاهرة — لعبة عربية تعمل في المتصفح.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>برج القاهرة</title>
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#10122b;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#fff;touch-action:manipulation}
@@ -66,4 +68,8 @@ document.getElementById('snd').onclick=function(){sv.snd=sv.snd?0:1;persist();th
 document.getElementById('snd').textContent=sv.snd?'🔊':'🔇';document.getElementById('bst').textContent=sv.best?'🏆 أعلى رقم: '+sv.best:'';
 blocks=[{x:W/2-100,w:200,y:0,h:200}];cur=null;parts=[];falls=[];texts=[];cam=0;over=false;running=false;requestAnimationFrame(loop);
 window.__t={newGame,place,step,draw,st:()=>({blocks,cur,score,over,perfect})};
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+</body></html>
