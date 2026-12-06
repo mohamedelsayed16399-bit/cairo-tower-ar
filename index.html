@@ -24,7 +24,7 @@ button{font:inherit;font-weight:700;font-size:20px;border:0;border-radius:14px;p
 <script>
 const cv=document.getElementById('c'),g=cv.getContext('2d');let W,H,DPR;
 function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR}addEventListener('resize',rs);rs();
-const SV='cairo_tower_v1';let sv={best:0,snd:1};try{Object.assign(sv,JSON.parse(localStorage.getItem(SV)||'{}'))}catch(e){}
+const SV='cairo_tower_v1';let sv={best:0,snd:1,lb:[]};try{Object.assign(sv,JSON.parse(localStorage.getItem(SV)||'{}'))}catch(e){}
 function persist(){try{localStorage.setItem(SV,JSON.stringify(sv))}catch(e){}}
 let AC=null;function beep(f,d,t,v){if(!sv.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain();o.type=t||'sine';o.frequency.value=f;a.gain.value=v||.06;a.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(a);a.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const BH=26;let bn=0,bt='',slows=1,slowLeft=0,blocks,cur,dir,spd,x0,score,perfect,over,running,cam,camT,parts,falls,texts,t=0,msgT=0,maxP,W0;
@@ -45,7 +45,7 @@ function place(){if(!running||over)return;const top=blocks[blocks.length-1];cons
  else{perfect=0;beep(260,.1,'square',.05);
   if(cur.x<top.x){falls.push({x:cur.x,w:top.x-cur.x,y:cur.y,vy:0,h:cur.h});cur.w=ov;cur.x=top.x}else if(cur.x+cur.w>top.x+top.w){falls.push({x:top.x+top.w,w:cur.x+cur.w-(top.x+top.w),y:cur.y,vy:0,h:cur.h});cur.w=ov}}
  blocks.push(cur);score+=cur.gold?4:1;if(perfect>=4){score+=Math.min(perfect-3,5);}if(blocks.length%25===0){bn=2.5;bt=blocks.length+' دور! 🏆';slows++;updSl();texts.push({x:W/2,y:blocks.length,t:'🐢 +1 بطيء',l:1.2,c:'#7ee'})}if(cur.gold){texts.push({x:cur.x+cur.w/2,y:cur.y,t:'🌟 دور ذهبي +4',l:1.4,c:'#ffd166'});beep(1200,.3,'triangle',.08)}upd();spawn()}
-function endGame(){over=true;running=false;falls.push({x:cur.x,w:cur.w,y:cur.y,vy:0,h:cur.h});beep(120,.5,'sawtooth',.08);const nb=score>sv.best;if(nb){sv.best=score;persist()}
+function endGame(){over=true;running=false;falls.push({x:cur.x,w:cur.w,y:cur.y,vy:0,h:cur.h});beep(120,.5,'sawtooth',.08);const nb=score>sv.best;if(nb){sv.best=score}sv.lb=(sv.lb||[]).concat(score).sort((a,b)=>b-a).slice(0,5);persist()
  setTimeout(()=>{document.getElementById('res').innerHTML='ارتفعت '+score+' دور 🏗️'+(nb?'<br>🏆 رقم قياسي جديد!':'<br>أعلى رقم: '+sv.best)+'<br>أحسن سلسلة مظبوطة: '+maxP;document.getElementById('over').classList.remove('hide');document.getElementById('bst').textContent=''},900)}
 function step(dt){t+=dt;if(bn>0)bn-=dt;if(running&&!over){cur.x+=dir*spd*dt;if(cur.x+cur.w>W+30&&dir>0)dir=-1;if(cur.x<-30&&dir<0)dir=1}
  camT=Math.max(0,blocks.length-8);cam+=(camT-cam)*Math.min(1,dt*4);
@@ -66,7 +66,7 @@ let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||.016);last=ts
 addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;place()});addEventListener('keydown',e=>{if(e.code==='Space')place()});
 document.getElementById('go').onclick=()=>{newGame()};document.getElementById('again').onclick=()=>{newGame()};
 document.getElementById('snd').onclick=function(){sv.snd=sv.snd?0:1;persist();this.textContent=sv.snd?'🔊':'🔇'};
-document.getElementById('snd').textContent=sv.snd?'🔊':'🔇';document.getElementById('bst').textContent=sv.best?'🏆 أعلى رقم: '+sv.best:'';
+document.getElementById('snd').textContent=sv.snd?'🔊':'🔇';document.getElementById('bst').innerHTML=(sv.best?'🏆 أعلى رقم: '+sv.best:'')+((sv.lb&&sv.lb.length)?'<br>🏅 أحسن ٥: '+sv.lb.join(' · '):'');
 blocks=[{x:W/2-100,w:200,y:0,h:200}];cur=null;parts=[];falls=[];texts=[];cam=0;over=false;running=false;requestAnimationFrame(loop);
 window.__t={newGame,place,step,draw,st:()=>({blocks,cur,score,over,perfect})};
 </script>
