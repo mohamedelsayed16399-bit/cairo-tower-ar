@@ -1,6 +1,6 @@
 // مسودة service worker محلية — دورة تطوير ثانية في حلقة 2026-11-30_0329 (مشتقة من قائمة ملفات المصدر الحقيقي، لم تُختبر بالتشغيل)
 // المشروع: cairo-tower-ar | الكاش: cairo-tower-ar-v2 | CORE من لقطة المصدر الحقيقي (sources/cairo-tower-ar/) فقط
-const CACHE = 'cairo-tower-ar-v7';
+const CACHE = 'cairo-tower-ar-v8';
 const PREFIX = 'cairo-tower-ar-';
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
 const CORE = ['./', './index.html'];
